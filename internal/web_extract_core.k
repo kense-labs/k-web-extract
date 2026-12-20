@@ -1,4 +1,4 @@
-namespace core;
+namespace web_extract_core;
 import std;
 
 fn find_param(raw: const u8[:], key: const u8[:], vs: i64&, ve: i64&) -> bool {

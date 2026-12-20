@@ -1,6 +1,6 @@
 namespace web_extract;
 import std;
-import .internal.core;
+import .internal.web_extract_core;
 
 struct ExtractResult {
     ok:           bool = false,
@@ -32,14 +32,14 @@ fn extract_arg(
     }
     var vs: i64 = 0;
     var ve: i64 = 0;
-    if !core::find_param(params, name, vs, ve) {
+    if !web_extract_core::find_param(params, name, vs, ve) {
         if required {
             return ExtractResult { ok: false, rc: 2, present: false, .. };
         }
         return ExtractResult { ok: true, rc: 0, present: false, int_value: default_v, used_default: true };
     }
     var ok_i = false;
-    let val = core::parse_i64(params[vs..ve], ok_i);
+    let val = web_extract_core::parse_i64(params[vs..ve], ok_i);
     if !ok_i {
         return ExtractResult { ok: false, rc: 3, present: true, .. };
     }
