@@ -1,6 +1,6 @@
 # k-web-extract
 
-K0443 · 参数提取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0443 · 参数提取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 HTTP 路由/查询参数提取与类型校验（字符串/整数/布尔），支持必填检查、长度与数值范围约束。
 
@@ -11,7 +11,7 @@ HTTP 路由/查询参数提取与类型校验（字符串/整数/布尔），支
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import web_extract;`：
 
 ```sh
-k add kense-labs/k-web-extract --version "^0.1.0"
+k add kense-labs/k-web-extract --version "^0.1.1"
 k lock
 k audit
 ```
