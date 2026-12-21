@@ -10,7 +10,7 @@ struct ExtractResult {
     used_default: bool = false,
 }
 
-fn extract_diagnostic(rc: i64) -> const u8[:] {
+inline fn extract_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_parameter_name"; }
     if rc == 2 { return "missing_required_parameter"; }
@@ -19,7 +19,7 @@ fn extract_diagnostic(rc: i64) -> const u8[:] {
     return "unknown_extract_error";
 }
 
-fn extract_arg(
+inline fn extract_arg(
     params:    const u8[:],
     name:      const u8[:],
     required:  bool,
@@ -39,7 +39,7 @@ fn extract_arg(
         return ExtractResult { ok: true, rc: 0, present: false, int_value: default_v, used_default: true };
     }
     var ok_i = false;
-    let val = web_extract_core::parse_i64(params[vs..ve], ok_i);
+    let val = web_extract_core::parse_i64(web_extract_core::_k_sub(params[..], vs, ve), ok_i);
     if !ok_i {
         return ExtractResult { ok: false, rc: 3, present: true, .. };
     }

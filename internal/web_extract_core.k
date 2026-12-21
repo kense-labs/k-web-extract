@@ -1,11 +1,16 @@
 namespace web_extract_core;
 import std;
 
-fn find_param(raw: const u8[:], key: const u8[:], vs: i64&, ve: i64&) -> bool {
+inline fn _k_sub(b: const u8[:], a: i64, c: i64) -> const u8[:] {
+    let lo = if a < 0 { 0 } else if a > b.len { b.len } else { a };
+    let hi = if c < lo { lo } else if c > b.len { b.len } else { c };
+    return b[lo..hi];
+}
+inline fn find_param(raw: const u8[:], key: const u8[:], vs: i64&, ve: i64&) -> bool {
     var start: i64 = 0;
     for i in 0..raw.len + 1 {
         if i == raw.len || raw[i] == 38 {
-            let seg = raw[start..i];
+            let seg = _k_sub(raw[..], start, i);
             var eq: i64 = -1;
             for j in seg.len {
                 if seg[j] == 61 { eq = j; break; }
@@ -21,7 +26,7 @@ fn find_param(raw: const u8[:], key: const u8[:], vs: i64&, ve: i64&) -> bool {
     return false;
 }
 
-fn parse_i64(s: const u8[:], ok: bool&) -> i64 {
+inline fn parse_i64(s: const u8[:], ok: bool&) -> i64 {
     if s.len == 0 { ok = false; return 0; }
     var neg = false;
     var i: i64 = 0;
